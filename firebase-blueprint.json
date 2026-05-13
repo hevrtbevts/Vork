@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Application user profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "avatarUrl": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "sales"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "weeklyTarget": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role", "status"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Customer/Client in the sales pipeline",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string" },
+        "alamat": { "type": "string" },
+        "nomor": { "type": "string" },
+        "konsumen": { "type": "string", "enum": ["BARU", "EKS", "LANGGAN"] },
+        "barang": { "type": "string" },
+        "angsuran": { "type": "number" },
+        "tenor": { "type": "number" },
+        "tenorUnit": { "type": "string", "enum": ["hari", "bulan"] },
+        "omset": { "type": "number" },
+        "status": { "type": "string" },
+        "uid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "tanggal": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nama", "uid", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/konsumen/{clientId}": {
+      "schema": "Client",
+      "description": "Client/Customer documents"
+    }
+  }
+}
